@@ -9,15 +9,15 @@
 /******/ (() => { // webpackBootstrap
 /******/ 	var __webpack_modules__ = ({
 
-/***/ "./src/js/admin.js":
-/*!*************************!*\
-  !*** ./src/js/admin.js ***!
-  \*************************/
-/***/ (() => {
+/***/ "./src/theme/js/admin.js"
+/*!*******************************!*\
+  !*** ./src/theme/js/admin.js ***!
+  \*******************************/
+() {
 
-eval("const $ = jQuery;\n\n$(function(){\n\n});\n\n\n//# sourceURL=webpack:///./src/js/admin.js?");
+eval("{const $ = jQuery;\n\n$(function(){\n\n});\n\n\n//# sourceURL=webpack:///./src/theme/js/admin.js?\n}");
 
-/***/ })
+/***/ }
 
 /******/ 	});
 /************************************************************************/
@@ -26,7 +26,7 @@ eval("const $ = jQuery;\n\n$(function(){\n\n});\n\n\n//# sourceURL=webpack:///./
 /******/ 	// Load entry module and return exports
 /******/ 	// This entry module can't be inlined because the eval devtool is used.
 /******/ 	var __webpack_exports__ = {};
-/******/ 	__webpack_modules__["./src/js/admin.js"]();
+/******/ 	__webpack_modules__["./src/theme/js/admin.js"]();
 /******/ 	
 /******/ })()
 ;

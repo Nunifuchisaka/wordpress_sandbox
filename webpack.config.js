@@ -1,4 +1,4 @@
-const DIST_DIR = './htdocs/wp-content/themes/my_theme',
+const DIST_DIR = './dist',
 			SRC_DIR = './src',
 			path = require('path'),
 			glob = require('glob'),

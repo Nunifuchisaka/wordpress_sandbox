@@ -9,15 +9,15 @@
 /******/ (() => { // webpackBootstrap
 /******/ 	var __webpack_modules__ = ({
 
-/***/ "./src/js/common.js":
-/*!**************************!*\
-  !*** ./src/js/common.js ***!
-  \**************************/
-/***/ (() => {
+/***/ "./src/theme/js/common.js"
+/*!********************************!*\
+  !*** ./src/theme/js/common.js ***!
+  \********************************/
+() {
 
-eval("// import $ from 'jquery';\nconst $ = jQuery;\n\n$(function(){\n\n});\n\n\n//# sourceURL=webpack:///./src/js/common.js?");
+eval("{// import $ from 'jquery';\nconst $ = jQuery;\n\n$(function(){\n\n});\n\n\n//# sourceURL=webpack:///./src/theme/js/common.js?\n}");
 
-/***/ })
+/***/ }
 
 /******/ 	});
 /************************************************************************/
@@ -26,7 +26,7 @@ eval("// import $ from 'jquery';\nconst $ = jQuery;\n\n$(function(){\n\n});\n\n\
 /******/ 	// Load entry module and return exports
 /******/ 	// This entry module can't be inlined because the eval devtool is used.
 /******/ 	var __webpack_exports__ = {};
-/******/ 	__webpack_modules__["./src/js/common.js"]();
+/******/ 	__webpack_modules__["./src/theme/js/common.js"]();
 /******/ 	
 /******/ })()
 ;

@@ -1,57 +1,73 @@
 <?php
 add_filter( 'ncf_register_fields', function( $configs ) {
 
-  $configs['staff_list'] = [
-    'title'  => 'スタッフ紹介',
-    'fields' => [
-      // ここからリピーター定義
-      [
-        'key'        => 'members',     // 保存キー: ncf_members
-        'label'      => 'メンバー一覧',
-        'type'       => 'repeater',    // タイプを repeater にする
-        'sub_fields' => [              // 中身のフィールド定義
-          [
-            'key'   => 'name',
-            'label' => '名前',
-            'type'  => 'text',
-          ],
-          [
-            'key'     => 'role',
-            'label'   => '役職',
-            'type'    => 'select',
-            'options' => [
-              'director' => 'ディレクター',
-              'designer' => 'デザイナー',
-              'engineer' => 'エンジニア',
-            ],
-          ],
-        ],
-      ],
-      // リピーターここまで
+  // --------------------------------------------------
+  // 1. 変数定義（使い回し用）
+  // --------------------------------------------------
+  
+  // ラジオボタン定義
+  $common_radio = [
+    'key'     => 'choice_radio',
+    'label'   => '優先度 (Radio)',
+    'type'    => 'radio',
+    'options' => [
+      'high'   => '高 (High)',
+      'medium' => '中 (Medium)',
+      'low'    => '低 (Low)',
     ],
   ];
 
-  $configs['product_info'] = [
-    'title'  => '商品情報',       // 管理画面に表示される枠のタイトル
-    'screen' => 'post',         // 表示する場所 (post, page, カスタム投稿タイプ名)
-    'fields' => [               // 必要なフィールドを配列で列挙
+  // チェックボックス定義
+  $common_check = [
+    'key'     => 'choice_check',
+    'label'   => '必要なもの (Checkbox)',
+    'type'    => 'checkbox',
+    'options' => [
+      'wifi'    => 'Wi-Fi',
+      'power'   => '電源',
+      'parking' => '駐車場',
+    ],
+    'desc'    => '複数選択可能です',
+  ];
+
+  // --------------------------------------------------
+  // 2. メタボックス定義
+  // --------------------------------------------------
+
+  $configs['all_fields_test'] = [
+    'title'  => 'NCF 全機能テスト',
+    'screen' => 'post',
+    'fields' => [
+      
+      // テキスト
+      [ 'key' => 'test_text', 'label' => 'テキスト', 'type' => 'text' ],
+      
+      // テキストエリア
+      [ 'key' => 'test_area', 'label' => 'テキストエリア', 'type' => 'textarea' ],
+
+      // セレクトボックス
       [
-        'key'   => 'price',     // データを保存するキー (内部で ncf_price になります)
-        'label' => '価格',
-        'type'  => 'text',
-      ],
-      [
-        'key'   => 'memo',
-        'label' => '備考',
-        'type'  => 'textarea',
-      ],
-      [
-        'key'     => 'status',
-        'label'   => '公開状態',
+        'key'     => 'test_select',
+        'label'   => 'セレクト',
         'type'    => 'select',
-        'options' => [          // セレクトボックスの選択肢
-          'public'  => '公開中',
-          'private' => '非公開',
+        'options' => [ ''=>'-', 'a'=>'Aプラン', 'b'=>'Bプラン' ],
+      ],
+
+      // ラジオボタン (変数利用)
+      $common_radio,
+
+      // チェックボックス (変数利用)
+      $common_check,
+
+      // リピーター
+      [
+        'key'        => 'test_repeater',
+        'label'      => '複雑なリピーター',
+        'type'       => 'repeater',
+        'sub_fields' => [
+          [ 'key' => 'sub_name', 'label' => '名前', 'type' => 'text' ],
+          $common_radio, // リピーター内でラジオ
+          $common_check, // リピーター内でチェックボックス
         ],
       ],
     ],
