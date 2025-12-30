@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Nunifuchisaka Custom Fields
- * Description: カスタマイズ可能な軽量カスタムフィールド管理プラグイン（全コード一括出力版）
- * Version: 1.3.0
+ * Description: カスタマイズ可能な軽量カスタムフィールド管理プラグイン
+ * Version: 1.0.0
  * Author: Nunifuchisaka
  * License: GPL2
  * Text Domain: nunifuchisaka-custom-fields
@@ -30,22 +30,25 @@ class Custom_Fields {
       return;
     }
 
+    // メディアアップローダーの読み込み
+    wp_enqueue_media();
+
+    // JS読み込み
     wp_enqueue_script(
       'ncf-admin-script',
       plugins_url( 'js/ncf-admin.js', __FILE__ ),
       [ 'jquery' ],
-      '1.1.0',
+      '1.0.0',
       true
     );
 
-    $custom_css = "
-      .ncf-code-details { margin-top: 20px; border-top: 1px solid #ddd; padding-top: 10px; }
-      .ncf-code-details summary { cursor: pointer; color: #0073aa; font-weight: bold; outline: none; }
-      .ncf-code-area { width: 100%; font-family: monospace; font-size: 12px; background: #f0f0f1; border: 1px solid #ccc; padding: 10px; margin-top: 10px; height: 300px; }
-      .ncf-copy-btn { margin-top: 5px !important; }
-      .ncf-input-list label { margin-right: 15px; margin-bottom: 5px; display: inline-block; }
-    ";
-    wp_add_inline_style( 'common', $custom_css );
+    // CSS読み込み (変更点)
+    wp_enqueue_style(
+      'ncf-admin-style',
+      plugins_url( 'css/ncf-admin.css', __FILE__ ), // コンパイルされたCSSを指定
+      [],
+      '1.0.0'
+    );
   }
 
   public function register_meta_boxes() {
@@ -98,12 +101,11 @@ class Custom_Fields {
     }
     echo '</tbody></table>';
 
-    // ▼ まとめてコードを出力
     $this->render_all_code_snippet( $fields );
   }
 
   /**
-   * 全フィールドの出力コードをまとめて生成
+   * コード出力
    */
   private function render_all_code_snippet( $fields ) {
     $code = "<?php\n";
@@ -114,7 +116,7 @@ class Custom_Fields {
       $type     = $field['type'] ?? 'text';
       $meta_key = $this->prefix . $key;
       
-      $var_name = '$' . $key; // 変数名をキーに基づくものにする
+      $var_name = '$' . $key;
 
       $code .= "// --- {$label} ({$type}) ---\n";
 
@@ -127,7 +129,11 @@ class Custom_Fields {
           $sub_key = $sub['key'];
           $sub_lbl = $sub['label'] ?? '';
           
-          if ( isset($sub['type']) && $sub['type'] === 'checkbox' ) {
+          if ( isset($sub['type']) && $sub['type'] === 'image' ) {
+             $code .= "    // {$sub_lbl} (画像ID)\n";
+             $code .= "    \$img_id = \$row['{$sub_key}'] ?? 0;\n";
+             $code .= "    echo wp_get_attachment_image( \$img_id, 'medium' );\n";
+          } elseif ( isset($sub['type']) && $sub['type'] === 'checkbox' ) {
              $code .= "    // {$sub_lbl} (配列)\n";
              $code .= "    \$sub_vals = \$row['{$sub_key}'] ?? [];\n";
              $code .= "    echo esc_html( implode(', ', \$sub_vals) );\n";
@@ -138,6 +144,12 @@ class Custom_Fields {
           $code .= "    echo '<br>';\n";
         }
         $code .= "  }\n";
+        $code .= "}\n";
+
+      } elseif ( $type === 'image' ) {
+        $code .= "{$var_name}_id = get_post_meta( get_the_ID(), '{$meta_key}', true );\n";
+        $code .= "if ( {$var_name}_id ) {\n";
+        $code .= "  echo wp_get_attachment_image( {$var_name}_id, 'full' );\n";
         $code .= "}\n";
 
       } elseif ( $type === 'checkbox' ) {
@@ -173,6 +185,22 @@ class Custom_Fields {
     $id   = esc_attr( $name . '_' . uniqid() );
 
     switch ( $type ) {
+      case 'image':
+        $img_url = '';
+        $has_img = ! empty( $value );
+        if ( $has_img ) {
+          $img_url = wp_get_attachment_image_url( $value, 'thumbnail' );
+        }
+        echo '<div class="ncf-image-wrapper">';
+        echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" class="ncf-image-id">';
+        echo '<div class="ncf-image-preview-wrapper">';
+        echo '<img src="' . esc_url( $img_url ) . '" class="ncf-image-preview ' . ( $has_img ? '' : 'hidden' ) . '">';
+        echo '</div>';
+        echo '<button type="button" class="button ncf-select-image">' . ( $has_img ? '画像を変更' : '画像を選択' ) . '</button> ';
+        echo '<button type="button" class="button ncf-remove-image ' . ( $has_img ? '' : 'hidden' ) . '" style="color: #a00;">削除</button>';
+        echo '</div>';
+        break;
+
       case 'textarea':
         echo '<textarea name="' . esc_attr( $name ) . '" id="' . $id . '" rows="4" class="large-text">' . esc_textarea( $value ) . '</textarea>';
         break;
@@ -250,7 +278,7 @@ class Custom_Fields {
       
       echo '<div style="margin-bottom:5px;">';
       echo '<label style="display:inline-block; width:100px; font-weight:bold; vertical-align:top;">' . esc_html( $sub['label'] ) . '</label>';
-      echo '<div style="display:inline-block; max-width: 80%;">';
+      echo '<div style="display:inline-block; max-width: 80%; vertical-align:top;">';
       $this->render_single_field( $input_name, $sub, $sub_val );
       echo '</div>';
       echo '</div>';
@@ -308,7 +336,7 @@ class Custom_Fields {
           }
 
         } else {
-          if ( $type === 'checkbox' || $type === 'radio' ) {
+          if ( $type === 'checkbox' || $type === 'radio' || $type === 'image' ) {
              delete_post_meta( $post_id, $meta_key );
           }
         }

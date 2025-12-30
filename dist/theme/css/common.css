@@ -42,6 +42,11 @@
 このclass自体はアニメーションを持たない。
 他のclassのアニメーションを発動させる役割。
 */
+.article img {
+  max-width: 100%;
+  height: auto;
+}
+
 /*
 ## .c_list_1
 使用箇所：
