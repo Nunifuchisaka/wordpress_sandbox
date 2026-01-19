@@ -1,9 +1,20 @@
 @use "sass:math";
 @use "../tool" as *;
 
-.article {
+/*
+## .article_1
+使用箇所：
+内容：
+*/
+
+.article_1 {
+  max-width: $width1;
+  margin: 0 auto;
   img {
     max-width: 100%;
     height: auto;
+  }
+  &__content {
+    margin: 1em;
   }
 }

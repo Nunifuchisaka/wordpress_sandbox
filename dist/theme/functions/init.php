@@ -24,4 +24,29 @@ add_action('init', function() {
   //   'show_in_rest' => true
   // ));
 
+  register_post_type('products', array(
+    'label' => __('Products','sandbox'),
+    'description' => __('Products Description','sandbox'),
+    'public' => true,
+    'has_archive' => true,
+    'show_in_rest' => true,
+    'rewrite' => array(
+      'slug' => 'products',
+      'with_front' => false
+    ),
+    'hierarchical' => false,
+    'menu_position' => 5,
+    'supports' => array('title','editor','thumbnail','custom-fields'),
+  ));
+  add_rewrite_rule(
+    '^products/all/?$',
+    'index.php?post_type=products&archive=all',
+    'top'
+  );
+  add_rewrite_rule(
+    '^products/all/page/([0-9]+)/?$',
+    'index.php?post_type=products&archive=all&paged=$matches[1]',
+    'top'
+  );
+
 }, 11, 0);

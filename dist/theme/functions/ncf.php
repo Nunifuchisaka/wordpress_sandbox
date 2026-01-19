@@ -1,63 +1,124 @@
 <?php
 add_filter( 'ncf_register_fields', function( $configs ) {
 
-  // ラジオボタン定義
+  // --------------------------------------------------
+  // 1. 使い回し用変数の定義
+  // --------------------------------------------------
+  
+  // ラジオボタン定義（変数化）
   $common_radio = [
-    'key'     => 'choice_radio',
-    'label'   => '優先度',
+    'key'     => 'priority_radio',
+    'label'   => '優先度 (Radio)',
     'type'    => 'radio',
-    'options' => [ 'high' => '高', 'low' => '低' ],
+    'options' => [
+      'high'   => '高 (High)',
+      'medium' => '中 (Medium)',
+      'low'    => '低 (Low)',
+    ],
   ];
 
-  // チェックボックス定義
+  // チェックボックス定義（変数化）
   $common_check = [
-    'key'     => 'choice_check',
-    'label'   => 'オプション',
+    'key'     => 'options_check',
+    'label'   => '設備オプション (Checkbox)',
     'type'    => 'checkbox',
-    'options' => [ 'wifi' => 'Wi-Fi', 'parking' => '駐車場' ],
+    'options' => [
+      'wifi'    => 'Wi-Fi',
+      'power'   => '電源',
+      'parking' => '駐車場',
+    ],
+    'desc'    => '複数選択可能です（配列で保存されます）',
   ];
 
-  $configs['all_fields_test'] = [
-    'title'  => 'NCF 全機能テスト (画像対応)',
-    'screen' => 'post',
+  // --------------------------------------------------
+  // 2. メタボックス定義
+  // --------------------------------------------------
+
+  $configs['ncf_full_spec_test'] = [
+    'title'  => 'NCF 全フィールド入力テスト',
+    'screen' => 'post',   // 投稿タイプ
+    'context'=> 'normal', // 表示位置
     'fields' => [
       
-      // ▼ 画像フィールド
+      // --- 基本フィールド ---
       [
-        'key'   => 'main_visual',
-        'label' => 'メイン画像 (Image)',
-        'type'  => 'image',
-        'desc'  => 'トップに表示する画像を選択してください',
+        'key'   => 'demo_text',
+        'label' => '一行テキスト',
+        'type'  => 'text',
+        'desc'  => '標準的なテキスト入力です。',
       ],
-
-      // テキスト
-      [ 'key' => 'test_text', 'label' => 'テキスト', 'type' => 'text' ],
-      
-      // テキストエリア
-      [ 'key' => 'test_area', 'label' => 'テキストエリア', 'type' => 'textarea' ],
-
-      // セレクト
       [
-        'key'     => 'test_select',
-        'label'   => 'セレクト',
+        'key'   => 'demo_textarea',
+        'label' => 'テキストエリア',
+        'type'  => 'textarea',
+        'desc'  => '改行を含む文章用です。',
+      ],
+      [
+        'key'     => 'demo_select',
+        'label'   => 'セレクトボックス',
         'type'    => 'select',
-        'options' => [ ''=>'-', 'a'=>'Aプラン', 'b'=>'Bプラン' ],
+        'options' => [
+          ''        => '選択してください',
+          'plan_a'  => 'Aプラン',
+          'plan_b'  => 'Bプラン',
+          'plan_c'  => 'Cプラン',
+        ],
       ],
 
+      // --- 選択系（変数利用） ---
       $common_radio,
       $common_check,
 
-      // リピーター
+      // --- メディア・投稿関係 ---
       [
-        'key'        => 'test_repeater',
-        'label'      => 'リピーター (画像もOK)',
+        'key'   => 'demo_image',
+        'label' => 'メイン画像 (Image)',
+        'type'  => 'image',
+        'desc'  => 'メディアライブラリから選択します。',
+      ],
+      [
+        'key'       => 'demo_post_select',
+        'label'     => '関連記事 (Post Select)',
+        'type'      => 'post',
+        'post_type' => 'post', // 選択対象の投稿タイプ
+        'desc'      => '既存の投稿記事を選択します。',
+      ],
+      [
+        'key'       => 'demo_page_select',
+        'label'     => '関連固定ページ',
+        'type'      => 'post',
+        'post_type' => 'page', // 固定ページを選択
+      ],
+
+      // --- リピーターフィールド ---
+      [
+        'key'        => 'demo_repeater',
+        'label'      => 'リピーター (複合テスト)',
         'type'       => 'repeater',
+        'desc'       => '以下のセットを好きなだけ増やせます。',
         'sub_fields' => [
-          [ 'key' => 'sub_name', 'label' => '名前', 'type' => 'text' ],
-          // ▼ リピーター内の画像フィールド
-          [ 'key' => 'sub_img',  'label' => '顔写真', 'type' => 'image' ],
+          [
+            'key'   => 'sub_title',
+            'label' => '見出し',
+            'type'  => 'text',
+          ],
+          [
+            'key'   => 'sub_image',
+            'label' => '写真',
+            'type'  => 'image',
+          ],
+          // リピーター内でも変数を再利用可能
+          $common_radio, 
+          $common_check,
+          [
+            'key'       => 'sub_link_post',
+            'label'     => 'リンク先記事',
+            'type'      => 'post',
+            'post_type' => 'post',
+          ],
         ],
       ],
+
     ],
   ];
 

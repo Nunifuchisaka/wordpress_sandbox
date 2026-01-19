@@ -33,7 +33,6 @@ class Custom_Fields {
     // メディアアップローダーの読み込み
     wp_enqueue_media();
 
-    // JS読み込み
     wp_enqueue_script(
       'ncf-admin-script',
       plugins_url( 'js/ncf-admin.js', __FILE__ ),
@@ -42,10 +41,9 @@ class Custom_Fields {
       true
     );
 
-    // CSS読み込み (変更点)
     wp_enqueue_style(
       'ncf-admin-style',
-      plugins_url( 'css/ncf-admin.css', __FILE__ ), // コンパイルされたCSSを指定
+      plugins_url( 'css/ncf-admin.css', __FILE__ ),
       [],
       '1.0.0'
     );
@@ -137,6 +135,10 @@ class Custom_Fields {
              $code .= "    // {$sub_lbl} (配列)\n";
              $code .= "    \$sub_vals = \$row['{$sub_key}'] ?? [];\n";
              $code .= "    echo esc_html( implode(', ', \$sub_vals) );\n";
+          } elseif ( isset($sub['type']) && $sub['type'] === 'post' ) {
+             $code .= "    // {$sub_lbl} (記事ID)\n";
+             $code .= "    \$pid = \$row['{$sub_key}'] ?? 0;\n";
+             $code .= "    if( \$pid ) echo '<a href=\"' . get_permalink(\$pid) . '\">' . get_the_title(\$pid) . '</a>';\n";
           } else {
              $code .= "    // {$sub_lbl}\n";
              $code .= "    echo esc_html( \$row['{$sub_key}'] ?? '' );\n";
@@ -150,6 +152,13 @@ class Custom_Fields {
         $code .= "{$var_name}_id = get_post_meta( get_the_ID(), '{$meta_key}', true );\n";
         $code .= "if ( {$var_name}_id ) {\n";
         $code .= "  echo wp_get_attachment_image( {$var_name}_id, 'full' );\n";
+        $code .= "}\n";
+
+      } elseif ( $type === 'post' ) {
+        // 投稿選択用の出力コード
+        $code .= "{$var_name}_id = get_post_meta( get_the_ID(), '{$meta_key}', true );\n";
+        $code .= "if ( {$var_name}_id ) {\n";
+        $code .= "  echo '<a href=\"' . get_permalink( {$var_name}_id ) . '\">' . get_the_title( {$var_name}_id ) . '</a>';\n";
         $code .= "}\n";
 
       } elseif ( $type === 'checkbox' ) {
@@ -185,6 +194,27 @@ class Custom_Fields {
     $id   = esc_attr( $name . '_' . uniqid() );
 
     switch ( $type ) {
+      case 'post': // 投稿選択フィールド
+        $post_type = $field['post_type'] ?? 'post';
+        // 投稿を取得（軽量化のため最大50件に制限していますが、必要に応じて変更可）
+        $args = [
+          'post_type'      => $post_type,
+          'posts_per_page' => 50, 
+          'orderby'        => 'date',
+          'order'          => 'DESC',
+        ];
+        $posts_array = get_posts( $args );
+
+        echo '<select name="' . esc_attr( $name ) . '" id="' . $id . '">';
+        echo '<option value="">選択してください</option>';
+        foreach ( $posts_array as $p ) {
+          $selected = selected( $value, $p->ID, false );
+          // 投稿IDをValue、タイトルを表示
+          echo '<option value="' . esc_attr( $p->ID ) . '" ' . $selected . '>' . esc_html( $p->post_title ) . '</option>';
+        }
+        echo '</select>';
+        break;
+
       case 'image':
         $img_url = '';
         $has_img = ! empty( $value );
@@ -336,7 +366,7 @@ class Custom_Fields {
           }
 
         } else {
-          if ( $type === 'checkbox' || $type === 'radio' || $type === 'image' ) {
+          if ( $type === 'checkbox' || $type === 'radio' || $type === 'image' || $type === 'post' ) {
              delete_post_meta( $post_id, $meta_key );
           }
         }

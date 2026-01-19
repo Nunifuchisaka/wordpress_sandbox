@@ -42,16 +42,92 @@
 このclass自体はアニメーションを持たない。
 他のclassのアニメーションを発動させる役割。
 */
-.article img {
-  max-width: 100%;
-  height: auto;
-}
-
 /*
-## .c_list_1
+## .article_1
 使用箇所：
 内容：
 */
+.article_1 {
+  max-width: 980px;
+  margin: 0 auto;
+}
+.article_1 img {
+  max-width: 100%;
+  height: auto;
+}
+.article_1__content {
+  margin: 1em;
+}
+
+/*
+## .footer_1
+使用箇所：
+内容：
+*/
+.footer_1 {
+  margin-top: 2em;
+}
+.footer_1__copyright {
+  padding: 1em;
+  text-align: center;
+  background: #eee;
+}
+
+/*
+## .header_2
+使用箇所：
+内容：
+*/
+.header_2 {
+  padding: 1em;
+  background: #eee;
+}
+.header_2 h1 {
+  font-weight: bold;
+}
+
+/*
+## .header_1
+使用箇所：
+内容：グローバルヘッダー
+*/
+.header_1 {
+  padding: 1em;
+  margin-bottom: 2em;
+  background: #eee;
+}
+.header_1__1 {
+  display: flex;
+  align-items: center;
+  max-width: 980px;
+  margin: 0 auto;
+}
+.header_1 h1 {
+  font-weight: bold;
+}
+.header_1 p {
+  margin-left: 1em;
+}
+
+/*
+## .list_1
+使用箇所：
+内容：
+*/
+.list_1 {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1em;
+  background: #eee;
+}
+.list_1 li + li {
+  border-top: solid 1px #ccc;
+}
+.list_1 a {
+  display: block;
+  padding: 1em;
+}
+
 /*
 ## .wp_content_1
 */

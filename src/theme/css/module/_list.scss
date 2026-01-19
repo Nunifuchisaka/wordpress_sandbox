@@ -2,13 +2,23 @@
 @use "../tool" as *;
 
 /*
-## .c_list_1
+## .list_1
 使用箇所：
 内容：
 */
 
-.c_list_1 {
+.list_1 {
+  max-width: $width1;
+  margin: 0 auto;
+  padding: 1em;
+  background: $color2;
   li {
-    
+    + li {
+      border-top: solid 1px #ccc;
+    }
+  }
+  a {
+    display: block;
+    padding: 1em;
   }
 }

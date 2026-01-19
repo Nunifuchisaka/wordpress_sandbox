@@ -1,2 +1,17 @@
 @use "sass:math";
 @use "../tool" as *;
+
+/*
+## .footer_1
+使用箇所：
+内容：
+*/
+
+.footer_1 {
+  margin-top: 2em;
+  &__copyright {
+    padding: 1em;
+    text-align: center;
+    background: $color2;
+  }
+}

@@ -1,18 +1,16 @@
 <?php get_header(); ?>
 
-<?php if (have_posts()):
-  while (have_posts()):
-    the_post(); ?>
-    <article class="article">
-      <h1 class="h1">
-        <a href="<?php the_permalink(); ?>">
+<?php if (have_posts()): ?>
+  <ul class="list_1">
+    <?php while (have_posts()):
+      the_post(); ?>
+      <li>
+        <a href="<?php the_permalink(); ?>" target="_blank">
           <?php the_title(); ?>
         </a>
-      </h1>
-      <div class="wp_content_1">
-        <?php the_content(); ?>
-      </div>
-    </article>
-  <?php endwhile; endif; ?>
+      </li>
+    <?php endwhile; ?>
+  </ul>
+<?php endif; ?>
 
 <?php get_footer();

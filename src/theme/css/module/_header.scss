@@ -1,2 +1,41 @@
 @use "sass:math";
 @use "../tool" as *;
+
+/*
+## .header_2
+使用箇所：
+内容：
+*/
+
+.header_2 {
+  padding: 1em;
+  background: $color2;
+  h1 {
+    font-weight: bold;
+  }
+}
+
+
+/*
+## .header_1
+使用箇所：
+内容：グローバルヘッダー
+*/
+
+.header_1 {
+  padding: 1em;
+  margin-bottom: 2em;
+  background: $color2;
+  &__1 {
+    display: flex;
+    align-items: center;
+    max-width: $width1;
+    margin: 0 auto;
+  }
+  h1 {
+    font-weight: bold;
+  }
+  p {
+    margin-left: 1em;
+  }
+}
